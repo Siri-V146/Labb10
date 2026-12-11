@@ -5,22 +5,22 @@ pipeline{
     IMAGE_NAME = "abh-app"
   }
   stages{
-    stage{'1.Checkout Code'){
+    stage{'1. Checkout Code'){
       steps{
         checkout scm
       }
     }
-    stage{'2.Application build and test'){
+    stage{'2. Application build and test'){
       steps{
         bat 'C:\\Users\\Ganesha\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
       }
     }
-    stage{'3.Build and tag docker image'){
+    stage{'3. Build and tag docker image'){
       steps{
         bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
       }
     }
-    stage{'4.Push image to docker'){
+    stage{'4. Push image to docker'){
       steps{
         bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
         bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
